@@ -1,169 +1,332 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="600" height="178" viewBox="0 0 600 178"
      role="img" aria-label="Undertale battle box: the SOUL dodging bullets">
+  <!-- generated: Flowey-style pellets aimed at the SOUL from every edge, and a
+       SOUL moved like a person on arrow keys (8 directions, reaction delay,
+       pauses). Baked into CSS since README images run no JS -->
   <style>
-    @keyframes fall {
-      from { transform: translateY(-18px); }
-      to   { transform: translateY(176px); }
-    }
     /* the projectile sheet is 36 rotation frames on a uniform 22px grid, so
-       stepping the strip one cell at a time replays the real spin cycle --
-       every bullet turns the same way, each at its own rate */
+       stepping the strip one cell at a time replays the real spin cycle */
     @keyframes spin {
       from { transform: translateX(0); }
       to   { transform: translateX(-792px); }
     }
-    .soul { animation: dodge 12.0s linear infinite; }
     .soul image { image-rendering: pixelated; }
+    .soul { animation: dodge 30s linear infinite; }
     @keyframes dodge {
-      0.0% { transform: translate(176.0px, 80.6px); }
-      0.833% { transform: translate(204.0px, 80.6px); }
-      1.667% { transform: translate(232.0px, 80.6px); }
-      2.5% { transform: translate(260.0px, 80.6px); }
-      3.333% { transform: translate(288.0px, 80.6px); }
-      4.167% { transform: translate(314.0px, 80.6px); }
-      5.0% { transform: translate(314.0px, 80.6px); }
-      5.833% { transform: translate(310.0px, 80.6px); }
-      6.667% { transform: translate(310.0px, 80.6px); }
-      7.5% { transform: translate(310.0px, 80.6px); }
-      8.333% { transform: translate(310.0px, 80.6px); }
-      9.167% { transform: translate(310.0px, 80.6px); }
-      10.0% { transform: translate(310.0px, 80.6px); }
-      10.833% { transform: translate(310.0px, 80.6px); }
-      11.667% { transform: translate(310.0px, 80.6px); }
-      12.5% { transform: translate(310.0px, 80.6px); }
-      13.333% { transform: translate(310.0px, 80.6px); }
-      14.167% { transform: translate(310.0px, 80.6px); }
-      15.0% { transform: translate(310.0px, 80.6px); }
-      15.833% { transform: translate(310.0px, 80.6px); }
-      16.667% { transform: translate(310.0px, 80.6px); }
-      17.5% { transform: translate(310.0px, 80.6px); }
-      18.333% { transform: translate(324.0px, 80.6px); }
-      19.167% { transform: translate(352.0px, 80.6px); }
-      20.0% { transform: translate(380.0px, 80.6px); }
-      20.833% { transform: translate(384.0px, 80.6px); }
-      21.667% { transform: translate(366.0px, 80.6px); }
-      22.5% { transform: translate(346.0px, 80.6px); }
-      23.333% { transform: translate(328.0px, 80.6px); }
-      24.167% { transform: translate(324.0px, 80.6px); }
-      25.0% { transform: translate(324.0px, 80.6px); }
-      25.833% { transform: translate(324.0px, 80.6px); }
-      26.667% { transform: translate(324.0px, 80.6px); }
-      27.5% { transform: translate(324.0px, 80.6px); }
-      28.333% { transform: translate(324.0px, 80.6px); }
-      29.167% { transform: translate(324.0px, 80.6px); }
-      30.0% { transform: translate(324.0px, 80.6px); }
-      30.833% { transform: translate(310.0px, 80.6px); }
-      31.667% { transform: translate(282.0px, 80.6px); }
-      32.5% { transform: translate(254.0px, 80.6px); }
-      33.333% { transform: translate(226.0px, 80.6px); }
-      34.167% { transform: translate(198.0px, 80.6px); }
-      35.0% { transform: translate(170.0px, 80.6px); }
-      35.833% { transform: translate(142.0px, 80.6px); }
-      36.667% { transform: translate(132.0px, 80.6px); }
-      37.5% { transform: translate(130.0px, 80.6px); }
-      38.333% { transform: translate(130.0px, 80.6px); }
-      39.167% { transform: translate(130.0px, 80.6px); }
-      40.0% { transform: translate(130.0px, 80.6px); }
-      40.833% { transform: translate(130.0px, 80.6px); }
-      41.667% { transform: translate(130.0px, 80.6px); }
-      42.5% { transform: translate(130.0px, 80.6px); }
-      43.333% { transform: translate(130.0px, 80.6px); }
-      44.167% { transform: translate(136.0px, 80.6px); }
-      45.0% { transform: translate(148.0px, 80.6px); }
-      45.833% { transform: translate(148.0px, 80.6px); }
-      46.667% { transform: translate(148.0px, 80.6px); }
-      47.5% { transform: translate(148.0px, 80.6px); }
-      48.333% { transform: translate(148.0px, 80.6px); }
-      49.167% { transform: translate(148.0px, 80.6px); }
-      50.0% { transform: translate(176.0px, 80.6px); }
-      50.833% { transform: translate(204.0px, 80.6px); }
-      51.667% { transform: translate(232.0px, 80.6px); }
-      52.5% { transform: translate(260.0px, 80.6px); }
-      53.333% { transform: translate(282.0px, 80.6px); }
-      54.167% { transform: translate(282.0px, 80.6px); }
-      55.0% { transform: translate(282.0px, 80.6px); }
-      55.833% { transform: translate(272.0px, 80.6px); }
-      56.667% { transform: translate(278.0px, 80.6px); }
-      57.5% { transform: translate(278.0px, 80.6px); }
-      58.333% { transform: translate(278.0px, 80.6px); }
-      59.167% { transform: translate(278.0px, 80.6px); }
-      60.0% { transform: translate(278.0px, 80.6px); }
-      60.833% { transform: translate(278.0px, 80.6px); }
-      61.667% { transform: translate(278.0px, 80.6px); }
-      62.5% { transform: translate(278.0px, 80.6px); }
-      63.333% { transform: translate(278.0px, 80.6px); }
-      64.167% { transform: translate(292.0px, 80.6px); }
-      65.0% { transform: translate(310.0px, 80.6px); }
-      65.833% { transform: translate(310.0px, 80.6px); }
-      66.667% { transform: translate(310.0px, 80.6px); }
-      67.5% { transform: translate(310.0px, 80.6px); }
-      68.333% { transform: translate(324.0px, 80.6px); }
-      69.167% { transform: translate(352.0px, 80.6px); }
-      70.0% { transform: translate(380.0px, 80.6px); }
-      70.833% { transform: translate(384.0px, 80.6px); }
-      71.667% { transform: translate(366.0px, 80.6px); }
-      72.5% { transform: translate(346.0px, 80.6px); }
-      73.333% { transform: translate(328.0px, 80.6px); }
-      74.167% { transform: translate(306.0px, 80.6px); }
-      75.0% { transform: translate(286.0px, 80.6px); }
-      75.833% { transform: translate(266.0px, 80.6px); }
-      76.667% { transform: translate(260.0px, 80.6px); }
-      77.5% { transform: translate(260.0px, 80.6px); }
-      78.333% { transform: translate(260.0px, 80.6px); }
-      79.167% { transform: translate(246.0px, 80.6px); }
-      80.0% { transform: translate(218.0px, 80.6px); }
-      80.833% { transform: translate(190.0px, 80.6px); }
-      81.667% { transform: translate(162.0px, 80.6px); }
-      82.5% { transform: translate(134.0px, 80.6px); }
-      83.333% { transform: translate(126.0px, 80.6px); }
-      84.167% { transform: translate(120.0px, 80.6px); }
-      85.0% { transform: translate(118.0px, 80.6px); }
-      85.833% { transform: translate(116.0px, 80.6px); }
-      86.667% { transform: translate(116.0px, 80.6px); }
-      87.5% { transform: translate(120.0px, 80.6px); }
-      88.333% { transform: translate(122.0px, 80.6px); }
-      89.167% { transform: translate(128.0px, 80.6px); }
-      90.0% { transform: translate(134.0px, 80.6px); }
-      90.833% { transform: translate(140.0px, 80.6px); }
-      91.667% { transform: translate(146.0px, 80.6px); }
-      92.5% { transform: translate(152.0px, 80.6px); }
-      93.333% { transform: translate(148.0px, 80.6px); }
-      94.167% { transform: translate(148.0px, 80.6px); }
-      95.0% { transform: translate(148.0px, 80.6px); }
-      95.833% { transform: translate(148.0px, 80.6px); }
-      96.667% { transform: translate(148.0px, 80.6px); }
-      97.5% { transform: translate(148.0px, 80.6px); }
-      98.333% { transform: translate(148.0px, 80.6px); }
-      99.167% { transform: translate(148.0px, 80.6px); }
-      100.0% { transform: translate(176.0px, 80.6px); }
+      0% { transform: translate(276.0px, 76.0px); }
+      1.167% { transform: translate(276.0px, 76.0px); }
+      1.778% { transform: translate(253.1px, 98.9px); }
+      2.389% { transform: translate(230.2px, 98.9px); }
+      2.833% { transform: translate(213.5px, 115.6px); }
+      3.056% { transform: translate(205.2px, 115.6px); }
+      3.444% { transform: translate(205.2px, 115.6px); }
+      7.5% { transform: translate(357.2px, 115.6px); }
+      8.611% { transform: translate(357.2px, 73.9px); }
+      10.333% { transform: translate(421.8px, 73.9px); }
+      10.722% { transform: translate(421.8px, 88.5px); }
+      11.278% { transform: translate(442.7px, 88.5px); }
+      12.222% { transform: translate(442.7px, 123.9px); }
+      12.444% { transform: translate(451.0px, 115.6px); }
+      12.778% { transform: translate(451.0px, 128.1px); }
+      13.167% { transform: translate(465.6px, 113.5px); }
+      13.389% { transform: translate(465.6px, 121.8px); }
+      14.333% { transform: translate(501.0px, 86.4px); }
+      14.889% { transform: translate(521.8px, 86.4px); }
+      15.222% { transform: translate(534.3px, 73.9px); }
+      15.611% { transform: translate(519.7px, 88.5px); }
+      15.944% { transform: translate(532.2px, 76.0px); }
+      17.389% { transform: translate(478.1px, 76.0px); }
+      17.722% { transform: translate(465.6px, 88.5px); }
+      20.944% { transform: translate(344.7px, 88.5px); }
+      22.833% { transform: translate(344.7px, 17.7px); }
+      23.111% { transform: translate(334.3px, 28.1px); }
+      23.389% { transform: translate(334.3px, 17.7px); }
+      23.722% { transform: translate(321.8px, 30.2px); }
+      24.056% { transform: translate(321.8px, 17.7px); }
+      24.278% { transform: translate(313.5px, 26.0px); }
+      24.611% { transform: translate(313.5px, 13.5px); }
+      24.889% { transform: translate(303.1px, 23.9px); }
+      25.278% { transform: translate(303.1px, 9.3px); }
+      25.611% { transform: translate(290.6px, 21.8px); }
+      25.944% { transform: translate(290.6px, 9.3px); }
+      26.333% { transform: translate(276.0px, 23.9px); }
+      26.667% { transform: translate(276.0px, 11.4px); }
+      27.056% { transform: translate(261.4px, 26.0px); }
+      27.667% { transform: translate(261.4px, 3.1px); }
+      28.056% { transform: translate(246.8px, 17.7px); }
+      28.278% { transform: translate(255.2px, 9.3px); }
+      29% { transform: translate(228.1px, 36.4px); }
+      29.611% { transform: translate(228.1px, 59.3px); }
+      31.278% { transform: translate(165.6px, 121.8px); }
+      31.611% { transform: translate(153.1px, 121.8px); }
+      31.944% { transform: translate(165.6px, 121.8px); }
+      32.222% { transform: translate(155.2px, 121.8px); }
+      32.556% { transform: translate(142.7px, 109.3px); }
+      33.167% { transform: translate(142.7px, 86.4px); }
+      33.444% { transform: translate(132.2px, 86.4px); }
+      33.778% { transform: translate(119.7px, 73.9px); }
+      34% { transform: translate(111.4px, 82.2px); }
+      35.167% { transform: translate(111.4px, 38.5px); }
+      35.556% { transform: translate(111.4px, 53.1px); }
+      35.833% { transform: translate(111.4px, 42.7px); }
+      36.056% { transform: translate(103.1px, 51.0px); }
+      36.389% { transform: translate(103.1px, 38.5px); }
+      36.667% { transform: translate(103.1px, 48.9px); }
+      36.889% { transform: translate(103.1px, 40.6px); }
+      37.111% { transform: translate(103.1px, 48.9px); }
+      37.556% { transform: translate(86.4px, 32.3px); }
+      38% { transform: translate(86.4px, 48.9px); }
+      38.333% { transform: translate(73.9px, 36.4px); }
+      38.667% { transform: translate(73.9px, 48.9px); }
+      39% { transform: translate(61.4px, 36.4px); }
+      39.278% { transform: translate(71.8px, 46.8px); }
+      39.556% { transform: translate(61.4px, 36.4px); }
+      39.944% { transform: translate(76.0px, 51.0px); }
+      40.222% { transform: translate(76.0px, 61.4px); }
+      40.444% { transform: translate(84.3px, 69.8px); }
+      40.667% { transform: translate(84.3px, 78.1px); }
+      41% { transform: translate(96.8px, 90.6px); }
+      41.333% { transform: translate(84.3px, 90.6px); }
+      41.667% { transform: translate(96.8px, 78.1px); }
+      41.889% { transform: translate(88.5px, 86.4px); }
+      42.889% { transform: translate(126.0px, 86.4px); }
+      43.278% { transform: translate(126.0px, 101.0px); }
+      46.611% { transform: translate(251.0px, 101.0px); }
+      46.833% { transform: translate(251.0px, 109.3px); }
+      47.167% { transform: translate(263.5px, 109.3px); }
+      47.5% { transform: translate(263.5px, 121.8px); }
+      48.833% { transform: translate(313.5px, 121.8px); }
+      49.111% { transform: translate(313.5px, 132.2px); }
+      49.167% { transform: translate(313.5px, 133.0px); }
+      51.722% { transform: translate(217.7px, 133.0px); }
+      52% { transform: translate(217.7px, 122.6px); }
+      52.278% { transform: translate(207.3px, 133.0px); }
+      52.389% { transform: translate(203.1px, 133.0px); }
+      52.722% { transform: translate(203.1px, 120.5px); }
+      52.944% { transform: translate(194.8px, 128.8px); }
+      53.389% { transform: translate(194.8px, 112.2px); }
+      53.667% { transform: translate(194.8px, 122.6px); }
+      54.111% { transform: translate(178.1px, 105.9px); }
+      54.833% { transform: translate(178.1px, 133.0px); }
+      56.278% { transform: translate(123.9px, 133.0px); }
+      56.944% { transform: translate(148.9px, 133.0px); }
+      57.278% { transform: translate(136.4px, 133.0px); }
+      57.611% { transform: translate(148.9px, 133.0px); }
+      58.056% { transform: translate(132.2px, 133.0px); }
+      58.778% { transform: translate(159.3px, 133.0px); }
+      59.056% { transform: translate(148.9px, 133.0px); }
+      59.389% { transform: translate(161.4px, 133.0px); }
+      60.444% { transform: translate(121.8px, 133.0px); }
+      60.722% { transform: translate(121.8px, 122.6px); }
+      61% { transform: translate(111.4px, 133.0px); }
+      61.111% { transform: translate(107.2px, 133.0px); }
+      61.444% { transform: translate(107.2px, 120.5px); }
+      61.722% { transform: translate(96.8px, 120.5px); }
+      62.389% { transform: translate(96.8px, 95.5px); }
+      62.667% { transform: translate(86.4px, 85.1px); }
+      63.444% { transform: translate(57.2px, 85.1px); }
+      64.444% { transform: translate(57.2px, 47.6px); }
+      65.722% { transform: translate(105.2px, 47.6px); }
+      65.944% { transform: translate(96.8px, 39.3px); }
+      66.444% { transform: translate(115.6px, 39.3px); }
+      66.833% { transform: translate(101.0px, 24.7px); }
+      67.056% { transform: translate(92.7px, 33.0px); }
+      67.389% { transform: translate(105.2px, 45.5px); }
+      67.722% { transform: translate(92.7px, 33.0px); }
+      68.056% { transform: translate(105.2px, 45.5px); }
+      68.278% { transform: translate(96.8px, 53.8px); }
+      68.889% { transform: translate(119.7px, 53.8px); }
+      69.111% { transform: translate(111.4px, 45.5px); }
+      69.722% { transform: translate(134.3px, 45.5px); }
+      69.944% { transform: translate(126.0px, 37.2px); }
+      70.389% { transform: translate(142.7px, 53.8px); }
+      70.778% { transform: translate(128.1px, 39.3px); }
+      71.111% { transform: translate(140.6px, 39.3px); }
+      71.611% { transform: translate(159.3px, 20.5px); }
+      72% { transform: translate(173.9px, 35.1px); }
+      73.333% { transform: translate(223.9px, 35.1px); }
+      73.556% { transform: translate(223.9px, 26.8px); }
+      75.889% { transform: translate(311.4px, 26.8px); }
+      76.5% { transform: translate(311.4px, 3.8px); }
+      76.556% { transform: translate(311.4px, 3.0px); }
+      77.667% { transform: translate(353.1px, 3.0px); }
+      78.556% { transform: translate(386.4px, 36.3px); }
+      79.5% { transform: translate(386.4px, 71.7px); }
+      81.833% { transform: translate(473.9px, 71.7px); }
+      82.778% { transform: translate(473.9px, 107.2px); }
+      83.333% { transform: translate(494.7px, 107.2px); }
+      83.556% { transform: translate(494.7px, 115.5px); }
+      84% { transform: translate(511.4px, 98.8px); }
+      84.333% { transform: translate(523.9px, 98.8px); }
+      84.667% { transform: translate(511.4px, 98.8px); }
+      85.111% { transform: translate(511.4px, 115.5px); }
+      85.667% { transform: translate(490.6px, 115.5px); }
+      85.889% { transform: translate(482.2px, 107.2px); }
+      86.444% { transform: translate(461.4px, 107.2px); }
+      86.722% { transform: translate(451.0px, 96.7px); }
+      88.5% { transform: translate(384.3px, 96.7px); }
+      88.833% { transform: translate(384.3px, 109.2px); }
+      90.222% { transform: translate(332.2px, 109.2px); }
+      90.667% { transform: translate(315.6px, 92.6px); }
+      90.889% { transform: translate(307.2px, 92.6px); }
+      91.222% { transform: translate(294.7px, 80.1px); }
+      91.611% { transform: translate(280.2px, 80.1px); }
+      91.667% { transform: translate(276.0px, 76.0px); }
+      100% { transform: translate(276.0px, 76.0px); }
     }
-    .b0 { animation: fall 3.0s linear -0.0s infinite; }
-    .p0 { animation: spin 1.1s steps(36) -0.0s infinite; }
-    .b1 { animation: fall 4.0s linear -1.4s infinite; }
-    .p1 { animation: spin 1.35s steps(36) -0.41s infinite; }
-    .b2 { animation: fall 3.0s linear -2.2s infinite; }
-    .p2 { animation: spin 1.0s steps(36) -0.72s infinite; }
-    .b3 { animation: fall 6.0s linear -0.7s infinite; }
-    .p3 { animation: spin 1.5s steps(36) -0.18s infinite; }
-    .b4 { animation: fall 4.0s linear -3.1s infinite; }
-    .p4 { animation: spin 1.2s steps(36) -0.95s infinite; }
-    .b5 { animation: fall 3.0s linear -1.1s infinite; }
-    .p5 { animation: spin 1.45s steps(36) -0.33s infinite; }
-    .b6 { animation: fall 4.0s linear -2.6s infinite; }
-    .p6 { animation: spin 1.05s steps(36) -0.6s infinite; }
-    .b7 { animation: fall 6.0s linear -0.3s infinite; }
-    .p7 { animation: spin 1.3s steps(36) -0.87s infinite; }
-    .b8 { animation: fall 6.0s linear -4.5s infinite; }
-    .p8 { animation: spin 1.4s steps(36) -0.25s infinite; }
-    .b9 { animation: fall 4.0s linear -5.2s infinite; }
-    .p9 { animation: spin 1.15s steps(36) -1.02s infinite; }
-    .b10 { animation: fall 6.0s linear -2.0s infinite; }
-    .p10 { animation: spin 1.25s steps(36) -0.55s infinite; }
-    .b11 { animation: fall 3.0s linear -4.0s infinite; }
-    .p11 { animation: spin 1.55s steps(36) -0.78s infinite; }
+    @keyframes f0 { 0% { transform: translate(-25.0px, 46.9px); } 2.667% { transform: translate(-25.0px, 46.9px); } 11.715% { transform: translate(342.8px, 161.0px); } 100% { transform: translate(342.8px, 161.0px); } }
+    .b0 { animation: f0 30s linear infinite; }
+    .p0 { animation: spin 1.45s steps(36) -0.00s infinite; }
+    @keyframes f1 { 0% { transform: translate(-25.0px, 63.1px); } 3.871% { transform: translate(-25.0px, 63.1px); } 19.763% { transform: translate(583.0px, 140.1px); } 100% { transform: translate(583.0px, 140.1px); } }
+    .b1 { animation: f1 30s linear infinite; }
+    .p1 { animation: spin 1.46s steps(36) -0.37s infinite; }
+    @keyframes f2 { 0% { transform: translate(583.0px, 109.1px); } 5.038% { transform: translate(583.0px, 109.1px); } 20.196% { transform: translate(-25.0px, 123.1px); } 100% { transform: translate(-25.0px, 123.1px); } }
+    .b2 { animation: f2 30s linear infinite; }
+    .p2 { animation: spin 1.16s steps(36) -0.74s infinite; }
+    @keyframes f3 { 0% { transform: translate(-25.0px, 31.5px); } 6.726% { transform: translate(-25.0px, 31.5px); } 23.449% { transform: translate(494.0px, 161.0px); } 100% { transform: translate(494.0px, 161.0px); } }
+    .b3 { animation: f3 30s linear infinite; }
+    .p3 { animation: spin 1.49s steps(36) -0.11s infinite; }
+    @keyframes f4 { 0% { transform: translate(583.0px, -3.2px); } 8.695% { transform: translate(583.0px, -3.2px); } 24.73% { transform: translate(8.7px, 161.0px); } 100% { transform: translate(8.7px, 161.0px); } }
+    .b4 { animation: f4 30s linear infinite; }
+    .p4 { animation: spin 1.27s steps(36) -0.48s infinite; }
+    @keyframes f5 { 0% { transform: translate(583.0px, 122.4px); } 10.313% { transform: translate(583.0px, 122.4px); } 24.327% { transform: translate(68.2px, -25.0px); } 100% { transform: translate(68.2px, -25.0px); } }
+    .b5 { animation: f5 30s linear infinite; }
+    .p5 { animation: spin 1.31s steps(36) -0.85s infinite; }
+    @keyframes f6 { 0% { transform: translate(-25.0px, 6.7px); } 11.899% { transform: translate(-25.0px, 6.7px); } 31.276% { transform: translate(583.0px, 143.0px); } 100% { transform: translate(583.0px, 143.0px); } }
+    .b6 { animation: f6 30s linear infinite; }
+    .p6 { animation: spin 1.32s steps(36) -0.22s infinite; }
+    @keyframes f7 { 0% { transform: translate(-25.0px, 44.2px); } 13.505% { transform: translate(-25.0px, 44.2px); } 33.749% { transform: translate(583.0px, 123.7px); } 100% { transform: translate(583.0px, 123.7px); } }
+    .b7 { animation: f7 30s linear infinite; }
+    .p7 { animation: spin 1.23s steps(36) -0.59s infinite; }
+    @keyframes f8 { 0% { transform: translate(-25.0px, 82.5px); } 14.941% { transform: translate(-25.0px, 82.5px); } 30.981% { transform: translate(583.0px, 83.5px); } 100% { transform: translate(583.0px, 83.5px); } }
+    .b8 { animation: f8 30s linear infinite; }
+    .p8 { animation: spin 1.03s steps(36) -0.96s infinite; }
+    @keyframes f9 { 0% { transform: translate(583.0px, 123.7px); } 16.738% { transform: translate(583.0px, 123.7px); } 24.115% { transform: translate(417.9px, -25.0px); } 100% { transform: translate(417.9px, -25.0px); } }
+    .b9 { animation: f9 30s linear infinite; }
+    .p9 { animation: spin 1.15s steps(36) -0.33s infinite; }
+    @keyframes f10 { 0% { transform: translate(583.0px, 102.4px); } 18.717% { transform: translate(583.0px, 102.4px); } 35.35% { transform: translate(-25.0px, -6.6px); } 100% { transform: translate(-25.0px, -6.6px); } }
+    .b10 { animation: f10 30s linear infinite; }
+    .p10 { animation: spin 1.53s steps(36) -0.70s infinite; }
+    @keyframes f11 { 0% { transform: translate(-25.0px, -3.4px); } 24.577% { transform: translate(-25.0px, -3.4px); } 44.595% { transform: translate(583.0px, 59.5px); } 100% { transform: translate(583.0px, 59.5px); } }
+    .b11 { animation: f11 30s linear infinite; }
+    .p11 { animation: spin 1.13s steps(36) -0.07s infinite; }
+    @keyframes f12 { 0% { transform: translate(-25.0px, 18.8px); } 26.121% { transform: translate(-25.0px, 18.8px); } 40.267% { transform: translate(583.0px, 14.7px); } 100% { transform: translate(583.0px, 14.7px); } }
+    .b12 { animation: f12 30s linear infinite; }
+    .p12 { animation: spin 1.53s steps(36) -0.44s infinite; }
+    @keyframes f13 { 0% { transform: translate(-25.0px, 131.6px); } 27.499% { transform: translate(-25.0px, 131.6px); } 40.483% { transform: translate(364.2px, -25.0px); } 100% { transform: translate(364.2px, -25.0px); } }
+    .b13 { animation: f13 30s linear infinite; }
+    .p13 { animation: spin 1.07s steps(36) -0.81s infinite; }
+    @keyframes f14 { 0% { transform: translate(583.0px, 106.6px); } 28.683% { transform: translate(583.0px, 106.6px); } 40.39% { transform: translate(101.1px, -25.0px); } 100% { transform: translate(101.1px, -25.0px); } }
+    .b14 { animation: f14 30s linear infinite; }
+    .p14 { animation: spin 1.40s steps(36) -0.18s infinite; }
+    @keyframes f15 { 0% { transform: translate(-25.0px, 29.6px); } 29.891% { transform: translate(-25.0px, 29.6px); } 45.133% { transform: translate(583.0px, 133.3px); } 100% { transform: translate(583.0px, 133.3px); } }
+    .b15 { animation: f15 30s linear infinite; }
+    .p15 { animation: spin 1.11s steps(36) -0.55s infinite; }
+    @keyframes f16 { 0% { transform: translate(-25.0px, 115.6px); } 31.298% { transform: translate(-25.0px, 115.6px); } 45.568% { transform: translate(583.0px, 93.8px); } 100% { transform: translate(583.0px, 93.8px); } }
+    .b16 { animation: f16 30s linear infinite; }
+    .p16 { animation: spin 1.34s steps(36) -0.92s infinite; }
+    @keyframes f17 { 0% { transform: translate(-25.0px, 66.9px); } 33.07% { transform: translate(-25.0px, 66.9px); } 50.817% { transform: translate(583.0px, 121.6px); } 100% { transform: translate(583.0px, 121.6px); } }
+    .b17 { animation: f17 30s linear infinite; }
+    .p17 { animation: spin 1.05s steps(36) -0.29s infinite; }
+    @keyframes f18 { 0% { transform: translate(583.0px, 101.6px); } 34.735% { transform: translate(583.0px, 101.6px); } 49.84% { transform: translate(-25.0px, 37.6px); } 100% { transform: translate(-25.0px, 37.6px); } }
+    .b18 { animation: f18 30s linear infinite; }
+    .p18 { animation: spin 1.44s steps(36) -0.66s infinite; }
+    @keyframes f19 { 0% { transform: translate(-25.0px, 122.6px); } 36.279% { transform: translate(-25.0px, 122.6px); } 45.45% { transform: translate(306.9px, -25.0px); } 100% { transform: translate(306.9px, -25.0px); } }
+    .b19 { animation: f19 30s linear infinite; }
+    .p19 { animation: spin 1.10s steps(36) -0.03s infinite; }
+    @keyframes f20 { 0% { transform: translate(583.0px, 98.4px); } 38.267% { transform: translate(583.0px, 98.4px); } 52.417% { transform: translate(-25.0px, 23.8px); } 100% { transform: translate(-25.0px, 23.8px); } }
+    .b20 { animation: f20 30s linear infinite; }
+    .p20 { animation: spin 1.27s steps(36) -0.40s infinite; }
+    @keyframes f21 { 0% { transform: translate(583.0px, 133.5px); } 39.819% { transform: translate(583.0px, 133.5px); } 58.522% { transform: translate(-25.0px, 24.2px); } 100% { transform: translate(-25.0px, 24.2px); } }
+    .b21 { animation: f21 30s linear infinite; }
+    .p21 { animation: spin 1.04s steps(36) -0.77s infinite; }
+    @keyframes f22 { 0% { transform: translate(583.0px, 77.1px); } 41.017% { transform: translate(583.0px, 77.1px); } 58.483% { transform: translate(-25.0px, 91.8px); } 100% { transform: translate(-25.0px, 91.8px); } }
+    .b22 { animation: f22 30s linear infinite; }
+    .p22 { animation: spin 1.30s steps(36) -0.14s infinite; }
+    @keyframes f23 { 0% { transform: translate(-25.0px, 18.3px); } 42.563% { transform: translate(-25.0px, 18.3px); } 48.941% { transform: translate(170.5px, 161.0px); } 100% { transform: translate(170.5px, 161.0px); } }
+    .b23 { animation: f23 30s linear infinite; }
+    .p23 { animation: spin 1.36s steps(36) -0.51s infinite; }
+    @keyframes f24 { 0% { transform: translate(583.0px, 122.2px); } 44.288% { transform: translate(583.0px, 122.2px); } 61.739% { transform: translate(-25.0px, 87.9px); } 100% { transform: translate(-25.0px, 87.9px); } }
+    .b24 { animation: f24 30s linear infinite; }
+    .p24 { animation: spin 1.03s steps(36) -0.88s infinite; }
+    @keyframes f25 { 0% { transform: translate(583.0px, 5.7px); } 45.993% { transform: translate(583.0px, 5.7px); } 64.256% { transform: translate(-25.0px, 154.9px); } 100% { transform: translate(-25.0px, 154.9px); } }
+    .b25 { animation: f25 30s linear infinite; }
+    .p25 { animation: spin 1.14s steps(36) -0.25s infinite; }
+    @keyframes f26 { 0% { transform: translate(245.3px, -25.0px); } 50.423% { transform: translate(245.3px, -25.0px); } 56.728% { transform: translate(263.9px, 161.0px); } 100% { transform: translate(263.9px, 161.0px); } }
+    .b26 { animation: f26 30s linear infinite; }
+    .p26 { animation: spin 1.21s steps(36) -0.62s infinite; }
+    @keyframes f27 { 0% { transform: translate(-25.0px, 41.2px); } 50.423% { transform: translate(-25.0px, 41.2px); } 63.403% { transform: translate(312.8px, 161.0px); } 100% { transform: translate(312.8px, 161.0px); } }
+    .b27 { animation: f27 30s linear infinite; }
+    .p27 { animation: spin 1.05s steps(36) -0.99s infinite; }
+    @keyframes f28 { 0% { transform: translate(105.8px, 161.0px); } 50.423% { transform: translate(105.8px, 161.0px); } 68.616% { transform: translate(583.0px, 87.1px); } 100% { transform: translate(583.0px, 87.1px); } }
+    .b28 { animation: f28 30s linear infinite; }
+    .p28 { animation: spin 1.24s steps(36) -0.36s infinite; }
+    @keyframes f29 { 0% { transform: translate(312.2px, -25.0px); } 54.719% { transform: translate(312.2px, -25.0px); } 62.538% { transform: translate(156.5px, 161.0px); } 100% { transform: translate(156.5px, 161.0px); } }
+    .b29 { animation: f29 30s linear infinite; }
+    .p29 { animation: spin 1.00s steps(36) -0.73s infinite; }
+    @keyframes f30 { 0% { transform: translate(583.0px, 98.5px); } 54.719% { transform: translate(583.0px, 98.5px); } 75.155% { transform: translate(-25.0px, 131.4px); } 100% { transform: translate(-25.0px, 131.4px); } }
+    .b30 { animation: f30 30s linear infinite; }
+    .p30 { animation: spin 1.16s steps(36) -0.10s infinite; }
+    @keyframes f31 { 0% { transform: translate(363.2px, 161.0px); } 54.719% { transform: translate(363.2px, 161.0px); } 69.135% { transform: translate(-25.0px, 75.9px); } 100% { transform: translate(-25.0px, 75.9px); } }
+    .b31 { animation: f31 30s linear infinite; }
+    .p31 { animation: spin 1.04s steps(36) -0.47s infinite; }
+    @keyframes f32 { 0% { transform: translate(583.0px, 32.7px); } 58.724% { transform: translate(583.0px, 32.7px); } 76.844% { transform: translate(7.3px, 161.0px); } 100% { transform: translate(7.3px, 161.0px); } }
+    .b32 { animation: f32 30s linear infinite; }
+    .p32 { animation: spin 1.01s steps(36) -0.84s infinite; }
+    @keyframes f33 { 0% { transform: translate(3.7px, -25.0px); } 58.724% { transform: translate(3.7px, -25.0px); } 68.117% { transform: translate(174.2px, 161.0px); } 100% { transform: translate(174.2px, 161.0px); } }
+    .b33 { animation: f33 30s linear infinite; }
+    .p33 { animation: spin 1.22s steps(36) -0.21s infinite; }
+    @keyframes f34 { 0% { transform: translate(-25.0px, 133.1px); } 58.724% { transform: translate(-25.0px, 133.1px); } 69.584% { transform: translate(332.8px, 161.0px); } 100% { transform: translate(332.8px, 161.0px); } }
+    .b34 { animation: f34 30s linear infinite; }
+    .p34 { animation: spin 1.16s steps(36) -0.58s infinite; }
+    @keyframes f35 { 0% { transform: translate(402.2px, -25.0px); } 62.026% { transform: translate(402.2px, -25.0px); } 77.183% { transform: translate(-25.0px, 143.5px); } 100% { transform: translate(-25.0px, 143.5px); } }
+    .b35 { animation: f35 30s linear infinite; }
+    .p35 { animation: spin 1.42s steps(36) -0.95s infinite; }
+    @keyframes f36 { 0% { transform: translate(583.0px, 0.7px); } 62.026% { transform: translate(583.0px, 0.7px); } 82.169% { transform: translate(-25.0px, 116.0px); } 100% { transform: translate(-25.0px, 116.0px); } }
+    .b36 { animation: f36 30s linear infinite; }
+    .p36 { animation: spin 1.52s steps(36) -0.32s infinite; }
+    @keyframes f37 { 0% { transform: translate(259.9px, -25.0px); } 62.026% { transform: translate(259.9px, -25.0px); } 72.527% { transform: translate(-6.9px, 161.0px); } 100% { transform: translate(-6.9px, 161.0px); } }
+    .b37 { animation: f37 30s linear infinite; }
+    .p37 { animation: spin 1.30s steps(36) -0.69s infinite; }
+    @keyframes f38 { 0% { transform: translate(-25.0px, 62.7px); } 66.116% { transform: translate(-25.0px, 62.7px); } 73.453% { transform: translate(198.9px, -25.0px); } 100% { transform: translate(198.9px, -25.0px); } }
+    .b38 { animation: f38 30s linear infinite; }
+    .p38 { animation: spin 1.08s steps(36) -0.06s infinite; }
+    @keyframes f39 { 0% { transform: translate(108.7px, -25.0px); } 66.116% { transform: translate(108.7px, -25.0px); } 72.882% { transform: translate(203.8px, 161.0px); } 100% { transform: translate(203.8px, 161.0px); } }
+    .b39 { animation: f39 30s linear infinite; }
+    .p39 { animation: spin 1.36s steps(36) -0.43s infinite; }
+    @keyframes f40 { 0% { transform: translate(333.2px, 161.0px); } 66.116% { transform: translate(333.2px, 161.0px); } 80.456% { transform: translate(-18.6px, -25.0px); } 100% { transform: translate(-18.6px, -25.0px); } }
+    .b40 { animation: f40 30s linear infinite; }
+    .p40 { animation: spin 1.32s steps(36) -0.80s infinite; }
+    @keyframes f41 { 0% { transform: translate(-25.0px, 45.5px); } 69.753% { transform: translate(-25.0px, 45.5px); } 90.002% { transform: translate(583.0px, 85.8px); } 100% { transform: translate(583.0px, 85.8px); } }
+    .b41 { animation: f41 30s linear infinite; }
+    .p41 { animation: spin 1.36s steps(36) -0.17s infinite; }
+    @keyframes f42 { 0% { transform: translate(583.0px, 37.2px); } 71.596% { transform: translate(583.0px, 37.2px); } 87.251% { transform: translate(-25.0px, 25.1px); } 100% { transform: translate(-25.0px, 25.1px); } }
+    .b42 { animation: f42 30s linear infinite; }
+    .p42 { animation: spin 1.13s steps(36) -0.54s infinite; }
+    @keyframes f43 { 0% { transform: translate(-25.0px, 127.9px); } 73.142% { transform: translate(-25.0px, 127.9px); } 83.21% { transform: translate(380.6px, -25.0px); } 100% { transform: translate(380.6px, -25.0px); } }
+    .b43 { animation: f43 30s linear infinite; }
+    .p43 { animation: spin 1.37s steps(36) -0.91s infinite; }
+    @keyframes f44 { 0% { transform: translate(583.0px, 59.2px); } 74.773% { transform: translate(583.0px, 59.2px); } 94.974% { transform: translate(-25.0px, -17.4px); } 100% { transform: translate(-25.0px, -17.4px); } }
+    .b44 { animation: f44 30s linear infinite; }
+    .p44 { animation: spin 1.02s steps(36) -0.28s infinite; }
+    @keyframes f45 { 0% { transform: translate(-25.0px, 67.7px); } 76.406% { transform: translate(-25.0px, 67.7px); } 91.603% { transform: translate(583.0px, -23.1px); } 100% { transform: translate(583.0px, -23.1px); } }
+    .b45 { animation: f45 30s linear infinite; }
+    .p45 { animation: spin 1.30s steps(36) -0.65s infinite; }
+    @keyframes f46 { 0% { transform: translate(583.0px, 36.6px); } 78.084% { transform: translate(583.0px, 36.6px); } 93.399% { transform: translate(-25.0px, -1.6px); } 100% { transform: translate(-25.0px, -1.6px); } }
+    .b46 { animation: f46 30s linear infinite; }
+    .p46 { animation: spin 1.29s steps(36) -0.02s infinite; }
+    @keyframes f47 { 0% { transform: translate(-25.0px, 33.0px); } 79.807% { transform: translate(-25.0px, 33.0px); } 96.756% { transform: translate(583.0px, 92.3px); } 100% { transform: translate(583.0px, 92.3px); } }
+    .b47 { animation: f47 30s linear infinite; }
+    .p47 { animation: spin 1.51s steps(36) -0.39s infinite; }
+    @keyframes f48 { 0% { transform: translate(583.0px, 103.1px); } 81.117% { transform: translate(583.0px, 103.1px); } 91.82% { transform: translate(234.7px, -25.0px); } 100% { transform: translate(234.7px, -25.0px); } }
+    .b48 { animation: f48 30s linear infinite; }
+    .p48 { animation: spin 1.11s steps(36) -0.76s infinite; }
+    @keyframes f49 { 0% { transform: translate(583.0px, 35.9px); } 84.873% { transform: translate(583.0px, 35.9px); } 89.126% { transform: translate(457.5px, 161.0px); } 100% { transform: translate(457.5px, 161.0px); } }
+    .b49 { animation: f49 30s linear infinite; }
+    .p49 { animation: spin 1.11s steps(36) -0.13s infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .soul, .b0, .p0, .b1, .p1, .b2, .p2, .b3, .p3, .b4, .p4, .b5, .p5, .b6, .p6, .b7, .p7, .b8, .p8, .b9, .p9, .b10, .p10, .b11, .p11 { animation: none; }
+      .soul, .b0, .p0, .b1, .p1, .b2, .p2, .b3, .p3, .b4, .p4, .b5, .p5, .b6, .p6, .b7, .p7, .b8, .p8, .b9, .p9, .b10, .p10, .b11, .p11, .b12, .p12, .b13, .p13, .b14, .p14, .b15, .p15, .b16, .p16, .b17, .p17, .b18, .p18, .b19, .p19, .b20, .p20, .b21, .p21, .b22, .p22, .b23, .p23, .b24, .p24, .b25, .p25, .b26, .p26, .b27, .p27, .b28, .p28, .b29, .p29, .b30, .p30, .b31, .p31, .b32, .p32, .b33, .p33, .b34, .p34, .b35, .p35, .b36, .p36, .b37, .p37, .b38, .p38, .b39, .p39, .b40, .p40, .b41, .p41, .b42, .p42, .b43, .p43, .b44, .p44, .b45, .p45, .b46, .p46, .b47, .p47, .b48, .p48, .b49, .p49 { animation: none; }
     }
   </style>
 
@@ -183,94 +346,56 @@
        offsets the clip window and lets bullets escape past the border -->
   <g clip-path="url(#box)">
     <g transform="translate(10, 10)">
-      <g transform="translate(44, -11)">
-        <g class="b0">
-          <g clip-path="url(#cell)">
-            <g class="p0"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(109, -11)">
-        <g class="b1">
-          <g clip-path="url(#cell)">
-            <g class="p1"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(174, -11)">
-        <g class="b2">
-          <g clip-path="url(#cell)">
-            <g class="p2"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(239, -11)">
-        <g class="b3">
-          <g clip-path="url(#cell)">
-            <g class="p3"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(304, -11)">
-        <g class="b4">
-          <g clip-path="url(#cell)">
-            <g class="p4"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(369, -11)">
-        <g class="b5">
-          <g clip-path="url(#cell)">
-            <g class="p5"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(434, -11)">
-        <g class="b6">
-          <g clip-path="url(#cell)">
-            <g class="p6"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(499, -11)">
-        <g class="b7">
-          <g clip-path="url(#cell)">
-            <g class="p7"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(77, -11)">
-        <g class="b8">
-          <g clip-path="url(#cell)">
-            <g class="p8"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(204, -11)">
-        <g class="b9">
-          <g clip-path="url(#cell)">
-            <g class="p9"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(337, -11)">
-        <g class="b10">
-          <g clip-path="url(#cell)">
-            <g class="p10"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <g transform="translate(467, -11)">
-        <g class="b11">
-          <g clip-path="url(#cell)">
-            <g class="p11"><use href="#pellet" xlink:href="#pellet"/></g>
-          </g>
-        </g>
-      </g>
-      <!-- SOUL and pellets keep the game's relative scale, so the pellet reads
-           larger than the heart the way it does in the fight, but both are
-           nudged up from native to carry at README width. The offset re-centres
-           the heart on the anchor the dodge path was authored against -->
+      <g class="b0"><g clip-path="url(#cell)"><g class="p0"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b1"><g clip-path="url(#cell)"><g class="p1"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b2"><g clip-path="url(#cell)"><g class="p2"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b3"><g clip-path="url(#cell)"><g class="p3"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b4"><g clip-path="url(#cell)"><g class="p4"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b5"><g clip-path="url(#cell)"><g class="p5"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b6"><g clip-path="url(#cell)"><g class="p6"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b7"><g clip-path="url(#cell)"><g class="p7"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b8"><g clip-path="url(#cell)"><g class="p8"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b9"><g clip-path="url(#cell)"><g class="p9"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b10"><g clip-path="url(#cell)"><g class="p10"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b11"><g clip-path="url(#cell)"><g class="p11"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b12"><g clip-path="url(#cell)"><g class="p12"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b13"><g clip-path="url(#cell)"><g class="p13"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b14"><g clip-path="url(#cell)"><g class="p14"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b15"><g clip-path="url(#cell)"><g class="p15"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b16"><g clip-path="url(#cell)"><g class="p16"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b17"><g clip-path="url(#cell)"><g class="p17"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b18"><g clip-path="url(#cell)"><g class="p18"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b19"><g clip-path="url(#cell)"><g class="p19"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b20"><g clip-path="url(#cell)"><g class="p20"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b21"><g clip-path="url(#cell)"><g class="p21"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b22"><g clip-path="url(#cell)"><g class="p22"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b23"><g clip-path="url(#cell)"><g class="p23"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b24"><g clip-path="url(#cell)"><g class="p24"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b25"><g clip-path="url(#cell)"><g class="p25"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b26"><g clip-path="url(#cell)"><g class="p26"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b27"><g clip-path="url(#cell)"><g class="p27"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b28"><g clip-path="url(#cell)"><g class="p28"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b29"><g clip-path="url(#cell)"><g class="p29"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b30"><g clip-path="url(#cell)"><g class="p30"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b31"><g clip-path="url(#cell)"><g class="p31"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b32"><g clip-path="url(#cell)"><g class="p32"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b33"><g clip-path="url(#cell)"><g class="p33"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b34"><g clip-path="url(#cell)"><g class="p34"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b35"><g clip-path="url(#cell)"><g class="p35"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b36"><g clip-path="url(#cell)"><g class="p36"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b37"><g clip-path="url(#cell)"><g class="p37"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b38"><g clip-path="url(#cell)"><g class="p38"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b39"><g clip-path="url(#cell)"><g class="p39"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b40"><g clip-path="url(#cell)"><g class="p40"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b41"><g clip-path="url(#cell)"><g class="p41"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b42"><g clip-path="url(#cell)"><g class="p42"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b43"><g clip-path="url(#cell)"><g class="p43"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b44"><g clip-path="url(#cell)"><g class="p44"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b45"><g clip-path="url(#cell)"><g class="p45"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b46"><g clip-path="url(#cell)"><g class="p46"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b47"><g clip-path="url(#cell)"><g class="p47"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b48"><g clip-path="url(#cell)"><g class="p48"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
+      <g class="b49"><g clip-path="url(#cell)"><g class="p49"><use href="#pellet" xlink:href="#pellet"/></g></g></g>
       <g class="soul">
         <image x="4.0" y="0.375" width="20.0" height="21.25"
                href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAARCAYAAADUryzEAAAAU0lEQVR42u2TSwoAIAhEZ7r/nW1jEJIf0GVvWWM+qQBFABFAkGBzPIs2SN27C18ZRl0ZNDgsNGFl7oi2wT9g4hqjl5YUctagamL/yLyBZ0In2zbYmOsYD870EG4AAAAASUVORK5CYII="
