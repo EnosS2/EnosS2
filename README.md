@@ -42,15 +42,9 @@ Happy to talk about **cybersecurity** and **games**
 ## Connect with me
 
 <p align="center">
-  <a href="https://instagram.com/edgar.enos">
-    <img src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white"/>
-  </a>
-  <a href="https://www.linkedin.com/in/edgar-nicolas-oliveira/">
-    <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
-  <a href="mailto:me.edgar@icloud.com">
-    <img src="https://img.shields.io/badge/iCloud%20Mail-3693F3?style=for-the-badge&logo=icloud&logoColor=white"/>
-  </a>
+  <a href="https://instagram.com/edgar.enos"><img src="assets/btn-instagram.svg" width="32%" alt="Instagram: @edgar.enos"/></a>
+  <a href="https://www.linkedin.com/in/edgar-nicolas-oliveira/"><img src="assets/btn-linkedin.svg" width="32%" alt="LinkedIn"/></a>
+  <a href="mailto:me.edgar@icloud.com"><img src="assets/btn-email.svg" width="32%" alt="Email"/></a>
 </p>
 
 <p align="center">

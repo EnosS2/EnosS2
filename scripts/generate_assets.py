@@ -3,7 +3,7 @@
 
     python3 scripts/generate_assets.py
 
-Edit HERO_LINES, BUTTONS or STACK below to change what is written, then rerun.
+Edit HERO_LINES, BUTTONS, CONTACTS or STACK below to change what is written, then rerun.
 Everything (text included) is drawn as pixel paths, because README images can't
 load fonts or run JS. Sprites and font bitmaps live in pixels.json; the font is
 Pixel Operator (CC0).
@@ -33,6 +33,13 @@ BUTTONS = [
     ("btn-act", "ACT", "About me", False),
     ("btn-item", "ITEM", "Tech stack", False),
     ("btn-mercy", "MERCY", "Contact", False),
+]
+
+# file, label, caption
+CONTACTS = [
+    ("btn-instagram", "INSTAGRAM", "@edgar.enos"),
+    ("btn-linkedin", "LINKEDIN", "Let's connect"),
+    ("btn-email", "EMAIL", "Send a letter"),
 ]
 
 # row title -> (sprite, name, flavour text)
@@ -331,6 +338,65 @@ def buttons():
             f'{text(caption, W / 2, 67, 1.5, WHITE, anchor="middle")}')
 
 
+CONTACT_ICONS = {
+    "INSTAGRAM": ({"p": "#e1306c", "o": "#fcaf45", "v": "#a040c8"}, [
+        ".vvvvvvvvvv.",
+        "vv........vv",
+        "v.......v..v",
+        "p...pppp...p",
+        "p..p....p..p",
+        "p..p....p..p",
+        "p..p....p..p",
+        "p..p....p..p",
+        "p...pppp...p",
+        "o..........o",
+        "oo........oo",
+        ".oooooooooo.",
+    ]),
+    "LINKEDIN": ({"b": "#0a78d0", "w": "#ffffff"}, [
+        "bbbbbbbbbbbb",
+        "bbwwbbbbbbbb",
+        "bbwwbbbbbbbb",
+        "bbbbbbbbbbbb",
+        "bbwwbwwwwwbb",
+        "bbwwbwwwwwwb",
+        "bbwwbwwbbwwb",
+        "bbwwbwwbbwwb",
+        "bbwwbwwbbwwb",
+        "bbwwbwwbbwwb",
+        "bbwwbwwbbwwb",
+        "bbbbbbbbbbbb",
+    ]),
+    # a letter sealed with the SOUL
+    "EMAIL": ({"w": "#ffffff", "r": RED}, [
+        "............",
+        "wwwwwwwwwwww",
+        "ww........ww",
+        "w.w......w.w",
+        "w..rr..rr..w",
+        "w..rrrrrr..w",
+        "w..rrrrrr..w",
+        "w...rrrr...w",
+        "w....rr....w",
+        "w..........w",
+        "wwwwwwwwwwww",
+        "............",
+    ]),
+}
+
+
+def contacts():
+    W, H = 272, 96
+    for name, label, caption in CONTACTS:
+        palette, rows = CONTACT_ICONS[label]
+        x = (W - (36 + 12 + text_width(label, 2))) / 2
+        svg(name, W, H, f"{label}: {caption}", "",
+            f'<rect width="{W}" height="{H}"/>'
+            f'<rect x="3" y="3" width="{W-6}" height="58" stroke="{ORANGE}" stroke-width="4"/>'
+            f'{sprite({"palette": palette, "rows": rows}, 3, x, 14)}{text(label, x + 48, 16, 2, ORANGE)}'
+            f'{text(caption, W / 2, 67, 1.5, WHITE, anchor="middle")}')
+
+
 # --- tech stack ------------------------------------------------------------
 
 def stack():
@@ -374,4 +440,5 @@ def stack():
 if __name__ == "__main__":
     hero()
     buttons()
+    contacts()
     stack()
