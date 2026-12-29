@@ -32,6 +32,8 @@
 <h3 id="connect-with-me" align="center"><img src="assets/title-contact.svg" width="100%" alt="Connect with me"/></h3>
 
 <p align="center">
+  <a href="https://enoss.dev"><img src="assets/btn-site.svg" width="97%" alt="enoss.dev: my portfolio"/></a>
+  <br/>
   <a href="https://instagram.com/edgar.enos"><img src="assets/btn-instagram.svg" width="32%" alt="Instagram: @edgar.enos"/></a>
   <a href="https://www.linkedin.com/in/edgar-nicolas-oliveira/"><img src="assets/btn-linkedin.svg" width="32%" alt="LinkedIn"/></a>
   <a href="mailto:me.edgar@icloud.com"><img src="assets/btn-email.svg" width="32%" alt="Email"/></a>

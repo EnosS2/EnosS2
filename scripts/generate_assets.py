@@ -57,6 +57,9 @@ CONTACTS = [
     ("btn-email", "EMAIL", "Send a letter"),
 ]
 
+# file, label, caption: the wide button above the contacts
+SITE = ("btn-site", "ENOSS.DEV", "Visit my portfolio")
+
 # one line each, up to 30 characters
 THANKS_LINES = ["* Thanks for visiting!", "* Stay determined."]
 
@@ -497,6 +500,24 @@ CONTACT_ICONS = {
 }
 
 
+def site():
+    """Yellow like a selected option, with the twinkling SAVE star."""
+    W, H = 824, 96
+    name, label, caption = SITE
+    x = (W - (45 + 14 + text_width(label, 2))) / 2
+    style = """
+.s1{opacity:0}
+@media (prefers-reduced-motion:no-preference){.s0,.s1{animation:s 1s step-end infinite}.s1{animation-delay:-.5s}}
+@keyframes s{0%{opacity:1}49.99%{opacity:0}100%{opacity:0}}
+"""
+    star = "".join(f'<path class="s{i}" fill="{YELLOW}" d="{path(cells(fr), 3, x, 10)}"/>' for i, fr in enumerate(STAR))
+    svg(name, W, H, f"{label}: {caption}", style,
+        f'<rect width="{W}" height="{H}"/>'
+        f'<rect x="3" y="3" width="{W-6}" height="58" stroke="{YELLOW}" stroke-width="4"/>'
+        f'{star}{text(label, x + 59, 16, 2, YELLOW)}'
+        f'{text(caption, W / 2, 67, 1.5, WHITE, anchor="middle")}')
+
+
 def contacts():
     W, H = 272, 96
     for name, label, caption in CONTACTS:
@@ -573,6 +594,7 @@ if __name__ == "__main__":
     buttons()
     titles()
     about()
+    site()
     contacts()
     thanks()
     stack()
