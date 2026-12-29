@@ -48,8 +48,7 @@ Happy to talk about **cybersecurity** and **games**
 </p>
 
 <p align="center">
-  <img src="assets/green-heart.png" width="20" alt=""/>
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&pause=1000&color=00FF00&center=true&vCenter=true&height=26&width=190&lines=Thanks+for+visiting!" />
+  <img src="assets/thanks.svg" width="600" alt="Thanks for visiting!"/>
 </p>
 
 <img src="assets/flower-bed.png" width="100%" alt="golden flowers"/>

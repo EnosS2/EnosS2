@@ -3,7 +3,7 @@
 
     python3 scripts/generate_assets.py
 
-Edit HERO_LINES, BUTTONS, CONTACTS or STACK below to change what is written, then rerun.
+Edit HERO_LINES, BUTTONS, CONTACTS, THANKS_LINES or STACK below to change what is written, then rerun.
 Everything (text included) is drawn as pixel paths, because README images can't
 load fonts or run JS. Sprites and font bitmaps live in pixels.json; the font is
 Pixel Operator (CC0).
@@ -41,6 +41,9 @@ CONTACTS = [
     ("btn-linkedin", "LINKEDIN", "Let's connect"),
     ("btn-email", "EMAIL", "Send a letter"),
 ]
+
+# one line each, up to 30 characters
+THANKS_LINES = ["* Thanks for visiting!", "* Stay determined."]
 
 # row title -> (sprite, name, flavour text)
 STACK = [
@@ -397,6 +400,24 @@ def contacts():
             f'{text(caption, W / 2, 67, 1.5, WHITE, anchor="middle")}')
 
 
+def thanks():
+    W, H, sec, cols = 600, 76, 5, 30
+    n = len(THANKS_LINES)
+    style = typed_box_css(n, sec, cols) + """
+.p{animation:p 1.2s steps(1) infinite}
+@keyframes p{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.first{opacity:1}}
+"""
+    b = [f'<rect x="3" y="3" width="{W-6}" height="{H-6}" stroke="#fff" stroke-width="6"/>',
+         f'<g class="p">{heart(4, 30, 24, "#00c000")}</g>']
+    for i, line in enumerate(THANKS_LINES):
+        assert len(line) <= cols, line
+        delay = i * sec - (n * sec if i else 0)
+        b.append(f'<g class="say{"" if i else " first"}" style="animation-delay:{delay}s">'
+                 f'{text(line, 76, 20, 2, font="mono")}{cover(76, 20, cols * 16, 38, delay)}</g>')
+    svg("thanks", W, H, "Thanks for visiting!", style, "\n".join(b))
+
+
 # --- tech stack ------------------------------------------------------------
 
 def stack():
@@ -441,4 +462,5 @@ if __name__ == "__main__":
     hero()
     buttons()
     contacts()
+    thanks()
     stack()
