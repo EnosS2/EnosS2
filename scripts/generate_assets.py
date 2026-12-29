@@ -3,7 +3,7 @@
 
     python3 scripts/generate_assets.py
 
-Edit HERO_LINES, BUTTONS, CONTACTS, THANKS_LINES or STACK below to change what is written, then rerun.
+Edit the lists under "content" below to change what is written, then rerun.
 Everything (text included) is drawn as pixel paths, because README images can't
 load fonts or run JS. Sprites and font bitmaps live in pixels.json; the font is
 Pixel Operator (CC0).
@@ -33,6 +33,14 @@ BUTTONS = [
     ("btn-act", "ACT", "About me", False),
     ("btn-item", "ITEM", "Tech stack", False),
     ("btn-mercy", "MERCY", "Contact", False),
+]
+
+# label, value, smaller detail line
+ABOUT = [
+    ("CLASS", "Biomedical Informatics student", "Working mostly on the frontend"),
+    ("WEAPON", "Frontend", "Web and mobile experiences"),
+    ("ARMOR", "Cybersecurity", "Vulnerability analysis and secure development"),
+    ("TALK", "Cybersecurity and games", "Always happy to chat"),
 ]
 
 # file, label, caption
@@ -341,6 +349,68 @@ def buttons():
             f'{text(caption, W / 2, 67, 1.5, WHITE, anchor="middle")}')
 
 
+# the SAVE point, in its two twinkling frames
+STAR = [[
+    ".......#.......",
+    ".......#.......",
+    "......###......",
+    "......###......",
+    "..#..#####..#..",
+    "...#########...",
+    "...#########...",
+    ".#############.",
+    "...#########...",
+    "...#########...",
+    "..#..#####..#..",
+    "......###......",
+    "......###......",
+    ".......#.......",
+    ".......#.......",
+], [
+    "...............",
+    "...............",
+    ".......#.......",
+    ".......#.......",
+    "......###......",
+    ".....#####.....",
+    "....#######....",
+    "..###########..",
+    "....#######....",
+    ".....#####.....",
+    "......###......",
+    ".......#.......",
+    ".......#.......",
+    "...............",
+    "...............",
+]]
+
+
+def about():
+    W, row_h, top, sec = 840, 76, 24, 2.5
+    n = len(ABOUT)
+    H = top * 2 + n * row_h - 6
+    style = f"""
+.on{{opacity:0;animation:on {n * sec:g}s step-end infinite}}
+@keyframes on{{0%{{opacity:1}}{100 / n - .01:.2f}%{{opacity:0}}100%{{opacity:0}}}}
+.s1{{opacity:0}}
+.s0,.s1{{animation:s 1s step-end infinite}}
+.s1{{animation-delay:-.5s}}
+@keyframes s{{0%{{opacity:1}}49.99%{{opacity:0}}100%{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.first{{opacity:1}}}}
+"""
+    b = [f'<rect x="3" y="3" width="{W-6}" height="{H-6}" stroke="#fff" stroke-width="6"/>']
+    for i, (label, value, detail) in enumerate(ABOUT):
+        y, delay = top + i * row_h, i * sec - (n * sec if i else 0)
+        b.append(text(label, 66, y, 2))
+        b.append(text(value, 214, y, 2))
+        b.append(text(detail, 214, y + 35, 1.5, "#b0b0b0"))
+        b.append(f'<g class="on{"" if i else " first"}" style="animation-delay:{delay:g}s">'
+                 f'{heart(3, 32, y + 7)}{text(label, 66, y, 2, YELLOW)}</g>')
+    for i, frame in enumerate(STAR):
+        b.append(f'<path class="s{i}" fill="{YELLOW}" d="{path(cells(frame), 6, W - 126, 36)}"/>')
+    svg("about-me", W, H, "About me: " + "; ".join(f"{l.title()}: {v}. {d}" for l, v, d in ABOUT), style, "\n".join(b))
+
+
 CONTACT_ICONS = {
     "INSTAGRAM": ({"p": "#e1306c", "o": "#fcaf45", "v": "#a040c8"}, [
         ".vvvvvvvvvv.",
@@ -461,6 +531,7 @@ def stack():
 if __name__ == "__main__":
     hero()
     buttons()
+    about()
     contacts()
     thanks()
     stack()

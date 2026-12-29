@@ -11,13 +11,9 @@
 
 ## About Me
 
-<div align="center">
-
-Biomedical Informatics student, working mostly on **frontend**  
-Studying **cybersecurity** - vulnerability analysis and secure development  
-Happy to talk about **cybersecurity** and **games**
-
-</div>
+<p align="center">
+  <img src="assets/about-me.svg" width="100%" alt="Biomedical Informatics student, working mostly on frontend. Studying cybersecurity: vulnerability analysis and secure development. Happy to talk about cybersecurity and games."/>
+</p>
 
 ---
 
