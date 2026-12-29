@@ -1,21 +1,11 @@
 <p align="center">
-  <img src="https://media.tenor.com/tyKRuPLxVjEAAAAi/oi.gif" width="120"/>
+  <img src="assets/hero.svg" width="100%" alt="EDGAR, Full Stack Developer from Brazil. Building web and mobile experiences, studying cybersecurity."/>
+  <br/>
+  <a href="https://github.com/EnosS2?tab=repositories"><img src="assets/btn-fight.svg" width="24%" alt="FIGHT: projects"/></a>
+  <a href="#about-me"><img src="assets/btn-act.svg" width="24%" alt="ACT: about me"/></a>
+  <a href="#tech-stack"><img src="assets/btn-item.svg" width="24%" alt="ITEM: tech stack"/></a>
+  <a href="#connect-with-me"><img src="assets/btn-mercy.svg" width="24%" alt="MERCY: contact"/></a>
 </p>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=32&pause=1500&color=00FF00&center=true&vCenter=true&width=500&lines=Hello%2C+I'm+Edgar+%F0%9F%91%8B" />
-</p>
-
-<h3 align="center">Full Stack Developer</h3>
-<p align="center">
-  Building web &amp; mobile experiences • Studying cybersecurity
-</p>
-
-<p align="center">
-  <img src="assets/badges.svg" width="470" alt="Full Stack · Cybersecurity · Brazil"/>
-</p>
-
-<br/>
 
 ---
 
@@ -33,46 +23,9 @@ Happy to talk about **cybersecurity** and **games**
 
 ## Tech Stack
 
-<div align="center">
-
-<table>
-  <tr>
-    <td align="right"><b>Frontend</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" />
-      <img src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" />
-      <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" />
-      <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" />
-    </td>
-  </tr>
-  <tr>
-    <td align="right"><b>Backend</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" />
-      <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" />
-      <img src="https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white" />
-    </td>
-  </tr>
-  <tr>
-    <td align="right"><b>Mobile</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white" />
-      <img src="https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white" />
-      <img src="https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" />
-    </td>
-  </tr>
-  <tr>
-    <td align="right"><b>Tools &amp; Cloud</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white" />
-      <img src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white" />
-      <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" />
-      <img src="https://img.shields.io/badge/Trello-%23026AA7.svg?style=for-the-badge&logo=Trello&logoColor=white" />
-    </td>
-  </tr>
-</table>
-
-</div>
+<p align="center">
+  <img src="assets/tech-stack.svg" width="100%" alt="Frontend: HTML5, CSS3, JavaScript, React. Backend: Java, Python, MySQL. Mobile: Flutter, Dart, React Native. Tools: Azure, Git, GitHub, Trello."/>
+</p>
 
 <p align="center">
   <img src="assets/flowey.gif" width="160" alt="swaying wiggle"/>
