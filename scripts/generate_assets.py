@@ -60,30 +60,44 @@ CONTACTS = [
 # one line each, up to 30 characters
 THANKS_LINES = ["* Thanks for visiting!", "* Stay determined."]
 
-# row title -> (sprite, name, flavour text)
+# (group title, column where it starts, [(sprite, name, flavour text)]) per row;
+# a row has 7 columns
 STACK = [
-    ("FRONTEND", [
+    [("FRONTEND", 0, [
         ("html5", "HTML5", "The bones of every page. Sans approves."),
         ("css3", "CSS3", "You centered the div. You feel powerful."),
         ("javascript", "JavaScript", "'2' + 2 = '22'. It's a feature."),
         ("react", "React", "It re-renders with DETERMINATION."),
-    ]),
-    ("BACKEND", [
+        ("typescript", "TypeScript", "JavaScript, but it wears armor."),
+        ("tailwind", "Tailwind", "class='so many classes'. Looks great."),
+        ("vite", "Vite", "It was ready before you blinked."),
+    ])],
+    [("BACKEND", 0, [
+        ("php", "PHP", "Still alive. Refuses to die."),
+        ("laravel", "Laravel", "PHP put on a nice suit."),
+        ("nestjs", "NestJS", "A cat guards your endpoints."),
         ("java", "Java", "A hot cup of objects. Heals 20 HP."),
         ("python", "Python", "A friendly snake. Indent carefully."),
+        ("wordpress", "WordPress", "Do not update on a Friday."),
+    ])],
+    [("DATABASE", 0, [
+        ("oracle", "Oracle", "It already knew your query."),
         ("mysql", "MySQL", "The dolphin remembers everything."),
-    ]),
-    ("MOBILE", [
+        ("postgresql", "PostgreSQL", "An elephant never drops a table."),
+    ]), ("MOBILE", 4, [
         ("flutter", "Flutter", "Widgets inside widgets inside widgets."),
-        ("dart", "Dart", "Sharp. Goes well with Flutter."),
         ("reactnative", "React Native", "React, but it fits in your pocket."),
-    ]),
-    ("TOOLS", [
-        ("azure", "Azure", "Someone else's computer, but blue."),
+        ("dart", "Dart", "Sharp. Goes well with Flutter."),
+    ])],
+    [("TOOLS", 0, [
         ("git", "Git", "The real SAVE point."),
         ("github", "GitHub", "You are here."),
+        ("actions", "Actions", "The robots run the tests for you."),
+        ("linux", "Linux", "The penguin asks for your password."),
+        ("jest", "Jest", "All tests passed. Suspicious."),
+        ("azure", "Azure", "Someone else's computer, but blue."),
         ("trello", "Trello", "To do. Doing. Done. To do again."),
-    ]),
+    ])],
 ]
 
 # --- pixel helpers ---------------------------------------------------------
@@ -516,41 +530,42 @@ def thanks():
 # --- tech stack ------------------------------------------------------------
 
 def stack():
-    W, row_h, top, sec = 840, 122, 22, 3
-    items = [(r, c, *it) for r, (_, row) in enumerate(STACK) for c, it in enumerate(row)]
+    W, row_h, top, sec, col = 840, 158, 20, 2.5, 112
+    groups = [(r, *g) for r, row in enumerate(STACK) for g in row]
+    items = [(r, c0 + c, *it) for r, _, c0, its in groups for c, it in enumerate(its)]
     n = len(items)
-    box_h = len(STACK) * row_h + 26
+    box_h = len(STACK) * row_h + 24
     H = box_h + 12 + 112
-    slot = lambda r, c: (300 + c * 146, top + r * row_h)
+    left = lambda c: 32 + c * col
     show = 100 / n
 
     style = typed_box_css(n, sec, 48) + f"""
-.on{{opacity:0;animation:say {n * sec}s step-end infinite}}
-.i{{animation:hop {n * sec}s infinite}}
+.on{{opacity:0;animation:say {n * sec:g}s step-end infinite}}
+.i{{animation:hop {n * sec:g}s infinite}}
 @keyframes hop{{0%{{transform:none;animation-timing-function:steps(2)}}{show*.06:.3f}%{{transform:translateY(-8px);animation-timing-function:steps(2)}}{show*.13:.3f}%,100%{{transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.first{{opacity:1}}}}
 """
     b = [f'<rect width="{W}" height="{H}"/>',
          f'<rect x="3" y="3" width="{W-6}" height="{box_h-6}" stroke="#fff" stroke-width="6"/>']
-    for r, (title, _) in enumerate(STACK):
-        b.append(text(f"* {title}", 32, top + r * row_h + 20, 2))
-        if r:
-            b.append(f'<path stroke="#444" stroke-width="2" stroke-dasharray="6 6" d="M32 {top + r * row_h - 8}H{W-32}"/>')
+    for r, title, c0, _ in groups:
+        b.append(text(f"* {title}", left(c0), top + r * row_h, 2))
+        if r and not c0:
+            b.append(f'<path stroke="#444" stroke-width="2" stroke-dasharray="6 6" d="M32 {top + r * row_h - 7}H{W-32}"/>')
     y0 = box_h + 12
     b.append(f'<rect x="3" y="{y0+3}" width="{W-6}" height="106" stroke="#fff" stroke-width="6"/>')
     for k, (r, c, key, name, desc) in enumerate(items):
         assert len(desc) <= 46, desc
-        x, y = slot(r, c)
+        x, y = left(c) + 52, top + r * row_h + 40
         delay = k * sec - (n * sec if k else 0)
-        d, first = f'style="animation-delay:{delay}s"', "" if k else " first"
+        d, first = f'style="animation-delay:{delay:g}s"', "" if k else " first"
         b.append(f'<g class="i" {d}>{sprite(PIX["icons"][key], 3, x - 36, y)}</g>')
-        b.append(text(name, x, y + 78, 1.5, anchor="middle"))
-        b.append(f'<g class="on{first}" {d}>{text(name, x, y + 78, 1.5, YELLOW, anchor="middle")}'
-                 f'{heart(3, x - 64, y + 26)}</g>')
+        b.append(text(name, x, y + 76, 1.5, anchor="middle"))
+        b.append(f'<g class="on{first}" {d}>{text(name, x, y + 76, 1.5, YELLOW, anchor="middle")}'
+                 f'{heart(3, x - 62, y + 26)}</g>')
         b.append(f'<g class="say{first}" {d}>{text("* " + name, 26, y0 + 15, 2, YELLOW, "mono")}'
                  f'{text("  " + desc, 26, y0 + 55, 2, font="mono")}{cover(26, y0 + 55, 768, 38, delay)}</g>')
     svg("tech-stack", W, H, "Tech stack: " + "; ".join(
-        f"{t.title()}: {', '.join(i[1] for i in row)}" for t, row in STACK), style, "\n".join(b))
+        f"{t.title()}: {', '.join(i[1] for i in its)}" for _, t, _, its in groups), style, "\n".join(b))
 
 
 if __name__ == "__main__":

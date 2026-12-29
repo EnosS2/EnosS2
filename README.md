@@ -16,7 +16,7 @@
 <h3 id="tech-stack" align="center"><img src="assets/title-stack.svg" width="100%" alt="Tech Stack"/></h3>
 
 <p align="center">
-  <img src="assets/tech-stack.svg" width="100%" alt="Frontend: HTML5, CSS3, JavaScript, React. Backend: Java, Python, MySQL. Mobile: Flutter, Dart, React Native. Tools: Azure, Git, GitHub, Trello."/>
+  <img src="assets/tech-stack.svg" width="100%" alt="Frontend: HTML5, CSS3, JavaScript, React, TypeScript, Tailwind CSS, Vite. Backend: PHP, Laravel, NestJS, Java, Python, WordPress. Database: Oracle, MySQL, PostgreSQL. Mobile: Flutter, React Native, Dart. Tools: Git, GitHub, GitHub Actions, Linux, Jest, Azure, Trello."/>
 </p>
 
 <p align="center">
