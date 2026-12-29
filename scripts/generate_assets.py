@@ -35,6 +35,13 @@ BUTTONS = [
     ("btn-mercy", "MERCY", "Contact", False),
 ]
 
+# file, section title
+TITLES = [
+    ("title-about", "ABOUT ME"),
+    ("title-stack", "TECH STACK"),
+    ("title-contact", "CONNECT WITH ME"),
+]
+
 # label, value, smaller detail line
 ABOUT = [
     ("CLASS", "Biomedical Informatics student", "Working mostly on the frontend"),
@@ -349,6 +356,24 @@ def buttons():
             f'{text(caption, W / 2, 67, 1.5, WHITE, anchor="middle")}')
 
 
+def titles():
+    """Section headings: the title between two golden flowers and dotted lines."""
+    W, H, s = 840, 68, 4
+    pal = {"y": "#fcf400", "o": "#d9ae00", "d": "#7d6a00"}
+    fw = len(FLOWER_SMALL[0]) * s
+    for name, title in TITLES:
+        half = text_width(title, 3) / 2
+        b = [f'<rect width="{W}" height="{H}"/>', text(title, W / 2, 10, 3, anchor="middle")]
+        for x in (W / 2 - half - 24 - fw, W / 2 + half + 24):
+            b.append(sprite({"palette": pal, "rows": FLOWER_SMALL}, s, x, 18))
+        # dots run outwards from the flowers so both sides mirror each other
+        reach = int((W / 2 - half - 24 - fw - 16 - 24) // 12)
+        for i in range(reach):
+            d = half + 24 + fw + 16 + i * 12
+            b += [f'<rect x="{x:g}" y="32" width="4" height="4" fill="#fff"/>' for x in (W / 2 - d - 4, W / 2 + d)]
+        svg(name, W, H, title.title(), "", "\n".join(b))
+
+
 # the SAVE point, in its two twinkling frames
 STAR = [[
     ".......#.......",
@@ -531,6 +556,7 @@ def stack():
 if __name__ == "__main__":
     hero()
     buttons()
+    titles()
     about()
     contacts()
     thanks()

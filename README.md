@@ -7,17 +7,13 @@
   <a href="#connect-with-me"><img src="assets/btn-mercy.svg" width="24%" alt="MERCY: contact"/></a>
 </p>
 
----
-
-## About Me
+<h3 id="about-me" align="center"><img src="assets/title-about.svg" width="100%" alt="About Me"/></h3>
 
 <p align="center">
   <img src="assets/about-me.svg" width="100%" alt="Biomedical Informatics student, working mostly on frontend. Studying cybersecurity: vulnerability analysis and secure development. Happy to talk about cybersecurity and games."/>
 </p>
 
----
-
-## Tech Stack
+<h3 id="tech-stack" align="center"><img src="assets/title-stack.svg" width="100%" alt="Tech Stack"/></h3>
 
 <p align="center">
   <img src="assets/tech-stack.svg" width="100%" alt="Frontend: HTML5, CSS3, JavaScript, React. Backend: Java, Python, MySQL. Mobile: Flutter, Dart, React Native. Tools: Azure, Git, GitHub, Trello."/>
@@ -33,9 +29,7 @@
   <img src="assets/battle-box.svg" width="600" alt="the SOUL dodging bullets"/>
 </div>
 
----
-
-## Connect with me
+<h3 id="connect-with-me" align="center"><img src="assets/title-contact.svg" width="100%" alt="Connect with me"/></h3>
 
 <p align="center">
   <a href="https://instagram.com/edgar.enos"><img src="assets/btn-instagram.svg" width="32%" alt="Instagram: @edgar.enos"/></a>
